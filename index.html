@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR Conjurer — Support</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>QR Conjurer</h1>
+  <p class="lede">QR codes that are checked before you print them. Support and contact.</p>
+  <nav><a href="index.html">Support</a><a href="privacy.html">Privacy Policy</a></nav>
+</header>
+
+<p>Email <a href="mailto:nwyler@gmail.com">nwyler@gmail.com</a> with bugs, questions
+or requests. If a code will not scan, say what you made it with and how it was
+printed or displayed — that is usually enough to find the cause.</p>
+
+<h2>Scanning problems</h2>
+
+<div class="card">
+<h3>A printed code will not scan</h3>
+<p>Usually one of four things, in rough order of likelihood:</p>
+<ol>
+  <li><strong>It is printed too small for the distance.</strong> A rough rule: the
+  code needs to be about a tenth as wide as the distance it will be scanned from.
+  A code read from 2 m wants to be around 20 cm across.</li>
+  <li><strong>Not enough quiet zone.</strong> QR codes need clear space around them,
+  about four modules' worth. A code butted against text or a border is much harder
+  to find. The Design Studio has a quiet-zone control.</li>
+  <li><strong>Not enough contrast.</strong> Pale colours on a light background fail
+  even when they look fine on screen. Dark-on-light is what scanners expect;
+  inverted codes are unreliable on many readers.</li>
+  <li><strong>Too much content at too small a size.</strong> More content means more,
+  finer modules. Watch the capacity meter — if it is near full, shorten the content
+  or print larger.</li>
+</ol>
+<p>Before printing anything in quantity, check the verdict badge under the preview.
+It renders your actual design and tries to read it back under simulated distance,
+angle and lighting, and it will tell you which of the above is the problem.</p>
+</div>
+
+<div class="card">
+<h3>It scans in the app but not with the Camera app</h3>
+<p>Almost always the physical version differs from the digital one — ink bleed on
+cheap paper, a glossy laminate throwing glare, a low-contrast substrate, or scaling
+that softened the module edges. Print a test at the final size on the final material
+and scan that, rather than trusting a screen preview.</p>
+<p>If you used a logo, try reducing its size or raising error correction. The logo
+covers real data; error correction is what recovers it.</p>
+</div>
+
+<div class="card">
+<h3>The verdict badge says my design will not scan</h3>
+<p>That badge is not a style opinion — the app rendered your design and failed to
+read it back. Tap the suggested fix and it will adjust the specific thing that
+caused the failure. Common culprits: a gradient whose light end stops being "dark"
+against the background, a logo larger than the error correction can cover, or a
+quiet zone squeezed to nothing.</p>
+</div>
+
+<h2>Making codes</h2>
+
+<div class="card">
+<h3>Can I change where a code points after printing it?</h3>
+<p>No, and that is deliberate. QR Conjurer makes <em>static</em> codes: the content
+lives inside the code itself. Editable codes work by pointing at a redirect on
+somebody's server, which means the code stops working if that service disappears or
+starts charging, and the operator can see everyone who scans it.</p>
+<p>The trade-off is that a printed code is permanent. If you expect a destination to
+change, point the code at a web address you control and change where <em>that</em>
+leads.</p>
+</div>
+
+<div class="card">
+<h3>My Wi-Fi code does not join the network</h3>
+<ul>
+  <li><strong>Check the security type.</strong> WPA/WPA2 and WPA3 are different
+  settings. If the phone refuses, or joins and fails, this is the usual cause.</li>
+  <li><strong>Hidden networks need the hidden switch on</strong> — otherwise the
+  phone will not look for a network that does not advertise itself.</li>
+  <li><strong>Check the password exactly</strong>, including case. Semicolons,
+  colons, commas and backslashes are handled correctly, so paste them as-is.</li>
+  <li>The network name is case-sensitive and must match exactly, spaces included.</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>Printing at an exact physical size</h3>
+<p>In the export sheet choose <strong>Exact print size</strong> and enter the width
+in millimetres. This sets true physical dimensions rather than pixels, so the printed
+code measures what you asked for. For anything going to a professional printer,
+export PDF or SVG — both are vector and stay sharp at any size.</p>
+<p>Print a single test copy and measure it with a ruler before ordering a run.</p>
+</div>
+
+<div class="card">
+<h3>Two-factor (authenticator) codes</h3>
+<p>Only create one from a secret a service has given you, typically shown as a setup
+key when you enable two-factor authentication. The app cannot read secrets from other
+apps, and a QR code containing one should be treated exactly like the secret itself:
+anyone who photographs it can generate your codes.</p>
+</div>
+
+<h2>Library, backup and devices</h2>
+
+<div class="card">
+<h3>How do I back up my codes?</h3>
+<p>Library tab → the <strong>⋯</strong> button → <strong>Export Library</strong>. That
+writes a single file containing every saved code and template, which you can keep in
+Files, iCloud Drive, or anywhere else.</p>
+<p>To restore, use <strong>Import Library</strong> and pick the file. Importing never
+deletes anything: existing codes are only updated if the backup's copy is newer, so
+importing an old backup cannot undo recent work, and importing the same file twice
+changes nothing.</p>
+<p>The backup contains your codes' contents — including Wi-Fi passwords and any
+two-factor secrets — so store it somewhere you would store those.</p>
+</div>
+
+<div class="card">
+<h3>Nothing appears on my Apple Watch</h3>
+<ol>
+  <li>Only favourites sync. Swipe a code in the Library and mark it a favourite.</li>
+  <li>Make sure the Watch app is installed (iPhone → Watch app → My Watch).</li>
+  <li>Open the iPhone app once after favouriting. The phone sends the current set of
+  favourites when it next reaches the Watch.</li>
+</ol>
+<p>Once codes have arrived they are cached on the Watch, so they still display when
+your phone is elsewhere — which is the point of having them there.</p>
+</div>
+
+<div class="card">
+<h3>Making many codes from a spreadsheet</h3>
+<p>Export your sheet as <strong>CSV</strong> from Numbers, Excel or Google Sheets,
+then open the Batch tab and choose it. The first row should be your column headings —
+the app matches them to fields and shows you the mapping before generating anything.</p>
+<p>Output can be a ZIP of individual images, a contact sheet, or label sheets with
+true physical sizing. Files from Windows and Mac both work.</p>
+</div>
+
+<h2>Permissions and accessibility</h2>
+
+<div class="card">
+<h3>I denied camera access and want to undo it</h3>
+<p><code>Settings › QR Conjurer › Camera</code>. You can also scan a code from a
+screenshot or saved picture without granting camera access at all — use the picture
+button in the Scan tab.</p>
+</div>
+
+<div class="card">
+<h3>VoiceOver and larger text</h3>
+<p>The app supports VoiceOver and scales to the largest accessibility text sizes. If
+you find a control that is unlabelled, reads wrongly, or gets cut off at large sizes,
+please report it — that is a bug, and a fixable one.</p>
+</div>
+
+<footer>
+  <p>QR Conjurer · <a href="privacy.html">Privacy Policy</a> ·
+  <a href="mailto:nwyler@gmail.com">nwyler@gmail.com</a></p>
+</footer>
+</div>
+</body>
+</html>
